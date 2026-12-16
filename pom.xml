@@ -64,20 +64,20 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
   </scm>
 
   <properties>
-    <maven.version>3.9.9</maven.version>
-    <jacoco.version>0.8.14</jacoco.version>
+    <maven.version>3.9.16</maven.version>
+    <jacoco.version>0.8.16</jacoco.version>
     <!-- Java compatibility version -->
     <main.java.version>11</main.java.version>
-    <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-    <license-maven-plugin.version>5.0.0</license-maven-plugin.version>
-    <git-code-format-maven-plugin.version>5.4</git-code-format-maven-plugin.version>
+    <license-maven-plugin.version>5.1.2</license-maven-plugin.version>
+    <git-code-format-maven-plugin.version>5.6</git-code-format-maven-plugin.version>
     <sortpom.plugin.version>4.0.0</sortpom.plugin.version>
     <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
-    <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
+    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
   </properties>
 
@@ -86,7 +86,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-utils</artifactId>
-        <version>4.0.2</version>
+        <version>4.3.0</version>
         <!-- maven runs with a different version, causing all short of class not found issues-->
         <scope>runtime</scope>
       </dependency>
@@ -107,9 +107,15 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <scope>provided</scope>
     </dependency>
     <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-xml</artifactId>
+      <version>3.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
       <groupId>org.apache.maven.plugin-tools</groupId>
       <artifactId>maven-plugin-annotations</artifactId>
-      <version>3.15.2</version>
+      <version>3.16.0</version>
       <scope>provided</scope>
     </dependency>
 
@@ -142,14 +148,14 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
-      <version>5.13.3</version>
+      <version>5.14.5</version>
       <scope>test</scope>
     </dependency>
 
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
-      <version>3.27.6</version>
+      <version>3.27.7</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -162,7 +168,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
-      <version>2.0.17</version>
+      <version>2.0.20</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -187,7 +193,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <plugin>
         <groupId>org.eclipse.sisu</groupId>
         <artifactId>sisu-maven-plugin</artifactId>
-        <version>0.9.0.M4</version>
+        <version>1.1.2</version>
         <executions>
           <execution>
             <id>generate-index</id>
@@ -284,7 +290,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-plugin-plugin</artifactId>
-        <version>3.15.2</version>
+        <version>3.16.0</version>
         <executions>
           <execution>
             <id>generated-helpmojo</id>
@@ -298,7 +304,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.4</version>
+        <version>3.7.0</version>
         <configuration>
           <redirectTestOutputToFile>true</redirectTestOutputToFile>
 
@@ -315,7 +321,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.5.4</version>
+        <version>3.7.0</version>
 
         <configuration>
           <redirectTestOutputToFile>true</redirectTestOutputToFile>
@@ -357,7 +363,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-install-plugin</artifactId>
-        <version>3.1.4</version>
+        <version>3.2.0</version>
         <executions>
           <execution>
             <id>default-install</id>
@@ -541,7 +547,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
           <plugin>
             <groupId>org.sonatype.central</groupId>
             <artifactId>central-publishing-maven-plugin</artifactId>
-            <version>0.9.0</version>
+            <version>0.12.0</version>
             <extensions>true</extensions>
             <configuration>
               <publishingServerId>central</publishingServerId>
