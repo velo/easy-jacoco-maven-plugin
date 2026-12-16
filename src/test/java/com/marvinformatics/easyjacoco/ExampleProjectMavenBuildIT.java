@@ -39,6 +39,8 @@ import org.apache.maven.shared.invoker.PrintStreamHandler;
 import org.apache.maven.shared.utils.cli.CommandLineException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class ExampleProjectMavenBuildIT {
 
@@ -60,8 +62,10 @@ public class ExampleProjectMavenBuildIT {
             .getProperty("version");
   }
 
-  @Test
-  void givenExampleProject_whenMavenCleanInstallWithJacoco_thenBuildSuccess() throws Exception {
+  @ParameterizedTest
+  @ValueSource(strings = {"3.9.9", "3.9.10", "3.9.16"})
+  void givenExampleProject_whenMavenCleanInstallWithJacoco_thenBuildSuccess(String mavenVersion)
+      throws Exception {
 
     // Execute the Maven build.
     TestResult result = runExample("examples/basic", mavenVersion);
@@ -85,6 +89,12 @@ public class ExampleProjectMavenBuildIT {
             "check-project (check-project) @ sample-coverage",
             "Rule violated for bundle project",
             "Coverage checks have not been met");
+
+    Path reportDir =
+        result.projectDir.toPath().resolve("target/coverage/target/jacoco-project-report");
+    assertThat(reportDir.resolve("index.html")).isRegularFile();
+    assertThat(reportDir.resolve("jacoco.xml")).isRegularFile();
+    assertThat(reportDir.resolve("jacoco.csv")).isRegularFile();
   }
 
   @Test
@@ -210,9 +220,10 @@ public class ExampleProjectMavenBuildIT {
         .contains("LEGACY coverage mode is deprecated", "Creating new pom.xml in LEGACY mode");
   }
 
-  @Test
-  void givenBasicExampleWithPersistentModeOverride_whenBuild_thenCreatesPersistentCoverage()
-      throws Exception {
+  @ParameterizedTest
+  @ValueSource(strings = {"3.9.9", "3.9.10", "3.9.16"})
+  void givenBasicExampleWithPersistentModeOverride_whenBuild_thenCreatesPersistentCoverage(
+      String mavenVersion) throws Exception {
     TestResult result =
         runExample(
             "examples/basic",
@@ -228,7 +239,15 @@ public class ExampleProjectMavenBuildIT {
 
     assertThat(result.buildOutput)
         .doesNotContain("LEGACY coverage mode is deprecated")
-        .contains("Creating new pom.xml in PERSISTENT mode");
+        .contains(
+            "Creating new pom.xml in PERSISTENT mode",
+            "report-project (report-project) @ sample-coverage",
+            "check-project (check-project) @ sample-coverage");
+
+    Path reportDir = result.projectDir.toPath().resolve("coverage/target/jacoco-project-report");
+    assertThat(reportDir.resolve("index.html")).isRegularFile();
+    assertThat(reportDir.resolve("jacoco.xml")).isRegularFile();
+    assertThat(reportDir.resolve("jacoco.csv")).isRegularFile();
   }
 
   @Test
