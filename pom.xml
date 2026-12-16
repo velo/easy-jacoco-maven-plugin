@@ -109,7 +109,7 @@ PROJECT wide coverage check, so you can requite the whole project to have 70% co
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-xml</artifactId>
-      <version>3.0.0</version>
+      <version>4.2.2</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
