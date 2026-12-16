@@ -104,6 +104,10 @@ public class EasyJacocoLifecycleParticipant extends AbstractMavenLifecyclePartic
         var allProjects = new ArrayList<>(session.getProjects());
         allProjects.add(reportProject);
         session.setProjects(allProjects);
+        // Maven 3.9.10+ rebuilds the dependency graph from allProjects, not projects.
+        var allReactorProjects = new ArrayList<>(session.getAllProjects());
+        allReactorProjects.add(reportProject);
+        session.setAllProjects(allReactorProjects);
         log.debug("Added coverage project to reactor: " + reportProject.getArtifactId());
       } else {
         log.debug(
